@@ -101,3 +101,5 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
   with Boat sink/mark.
   QC fixes: empty floor (cameras lowered, stone blocks, foreground), GHAT/NAAV labels overlapped, Shambhu cut at the
   right edge, a "?" over a face, the foreground basket floating in the river.
+- **TijoriAnswer** (src/videos/TijoriAnswer/script.md): Part 2, reveals D. The boat sinks with the safe, gets a chalk line,
+  then 8 bags × 80 kg bring it to the same line: 640 kg, RS 19,200. Script written; voice not generated yet (estimate 602 credits).
