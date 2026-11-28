@@ -15,18 +15,19 @@ export type Pose = {
   look?: [number, number]; // pupil direction -1..1
   tilt?: number; // head tilt degrees
   lean?: number; // body lean degrees
-  holdF?: "notes" | "bag" | "lathi" | null;
-  holdB?: "notes" | "bag" | "lathi" | null;
+  holdF?: "notes" | "bag" | "lathi" | "hammer" | null;
+  holdB?: "notes" | "bag" | "lathi" | "hammer" | null;
   sweat?: boolean;
   whistle?: boolean;
 };
 
-type Kind = "pappu" | "golu" | "auntie" | "kaka";
+type Kind = "pappu" | "golu" | "auntie" | "kaka" | "shambhu";
 const LOOK: Record<Kind, { skin: string; top: string; bottom: string; w: number; hair: string }> = {
   pappu: { skin: "#C98B5B", top: "#FFC233", bottom: "#F4F1E8", w: 250, hair: "#2B1B17" },
   golu: { skin: "#D9A06B", top: "#4FA8EC", bottom: "#3B4A6B", w: 320, hair: "#2B1B17" },
   auntie: { skin: "#B97A4F", top: "#E8457F", bottom: "#E8457F", w: 270, hair: "#1E1414" },
   kaka: { skin: "#C68A5E", top: "#C2A46B", bottom: "#A88B55", w: 220, hair: "#EDEDED" },
+  shambhu: { skin: "#A8704A", top: "#F2F2F2", bottom: "#3D6FB6", w: 290, hair: "#1E1414" },
 };
 
 const Arm: React.FC<{ x: number; angle: number; side: 1 | -1; color: string; skin: string; hold?: Pose["holdF"] }> = ({
@@ -44,6 +45,13 @@ const Arm: React.FC<{ x: number; angle: number; side: 1 | -1; color: string; ski
             <rect key={i} x={-48 + i * 6} y={-30 - i * 8} width={96} height={52} rx={6} fill="#7BD389" stroke={INK} strokeWidth={6} />
           ))}
           <circle cx={12} cy={-30} r={13} fill="#4DAA5E" stroke={INK} strokeWidth={4} />
+        </g>
+      )}
+      {hold === "hammer" && (
+        <g transform={`translate(0,${L}) rotate(${angle * side})`}>
+          <line x1={0} y1={30} x2={0} y2={-150} stroke={INK} strokeWidth={24} strokeLinecap="round" />
+          <line x1={0} y1={30} x2={0} y2={-150} stroke="#8B5A2B" strokeWidth={12} strokeLinecap="round" />
+          <rect x={-60} y={-200} width={120} height={60} rx={10} fill="#7D8690" stroke={INK} strokeWidth={SW} />
         </g>
       )}
       {hold === "lathi" && (
@@ -113,7 +121,15 @@ export const Character: React.FC<{
       <ellipse cx={0} cy={hop} rx={160 * s * clamp(1 - hop / 900, 0.4, 1)} ry={24 * s} fill="rgba(40,20,10,0.28)" />
       <g transform={`scale(${s * sq[0]},${s * sq[1]}) rotate(${sway})`}>
         {/* legs / skirt */}
-        {kind === "auntie" ? (
+        {kind === "shambhu" ? (
+          <g>
+            <ellipse cx={-42} cy={-10} rx={48} ry={22} fill="#7A4A2A" stroke={INK} strokeWidth={SW} />
+            <ellipse cx={52} cy={-10} rx={48} ry={22} fill="#7A4A2A" stroke={INK} strokeWidth={SW} />
+            <path d={`M ${-w / 2 + 14} -230 L ${w / 2 - 14} -230 L ${w / 2 + 6} -40 Q 0 -20 ${-w / 2 - 6} -40 Z`} fill={k.bottom} stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
+            {[-80, -20, 40, 100].map((lx) => <line key={lx} x1={lx * 0.9} y1={-228} x2={lx} y2={-42} stroke="#2C5592" strokeWidth={8} />)}
+            <line x1={-w / 2 + 4} y1={-140} x2={w / 2 - 4} y2={-140} stroke="#2C5592" strokeWidth={8} />
+          </g>
+        ) : kind === "auntie" ? (
           <path d={`M ${-w / 2 + 10} -230 L ${w / 2 - 10} -230 L ${w / 2 + 30} -8 Q 0 10 ${-w / 2 - 30} -8 Z`} fill="#C9356A" stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
         ) : (
           <g>
@@ -134,6 +150,12 @@ export const Character: React.FC<{
               <circle cx={0} cy={-415} r={7} fill={INK} />
               <rect x={40} y={-430} width={58} height={50} rx={8} fill="#F2A900" stroke={INK} strokeWidth={6} />
               <rect x={48} y={-452} width={42} height={26} rx={4} fill="#7BD389" stroke={INK} strokeWidth={4} />
+            </g>
+          )}
+          {kind === "shambhu" && (
+            <g>
+              <path d={`M ${-w / 2 + 30} -490 L ${-w / 2 + 90} -490 L ${w / 2 - 20} -260 L ${w / 2 - 70} -230 Z`} fill="#D7263D" stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
+              {[0.3, 0.55, 0.8].map((u) => <line key={u} x1={-w / 2 + 30 + (w - 50) * u} y1={-490 + 260 * u} x2={-w / 2 + 90 + (w - 110) * u} y2={-490 + 260 * u + 10} stroke="#fff" strokeWidth={6} />)}
             </g>
           )}
           {kind === "auntie" && <path d={`M ${-w / 2 + 20} -480 L ${w / 2 - 10} -250 L ${w / 2 - 60} -210 L ${-w / 2 + 10} -420 Z`} fill="#3FB27F" stroke={INK} strokeWidth={SW} strokeLinejoin="round" />}
@@ -159,6 +181,12 @@ export const Character: React.FC<{
           {kind === "pappu" &&
             [-70, -10, 50].map((cx, i) => <circle key={i} cx={cx} cy={-138} r={44} fill={k.hair} />)}
           {kind === "golu" && <path d="M -165 -40 Q -160 -175 0 -172 Q 160 -175 165 -40 Q 120 -110 0 -112 Q -120 -110 -165 -40 Z" fill={k.hair} stroke={INK} strokeWidth={SW} strokeLinejoin="round" />}
+          {kind === "shambhu" && (
+            <g>
+              {[-1, 1].map((sd) => [0, 1].map((j) => <circle key={`${sd}${j}`} cx={sd * (148 - j * 6)} cy={-50 + j * 34} r={30} fill={k.hair} stroke={INK} strokeWidth={6} />))}
+              <path d="M -60 -150 Q 0 -200 60 -150" fill="none" stroke={k.hair} strokeWidth={14} strokeLinecap="round" />
+            </g>
+          )}
           {kind === "kaka" && (
             <g>
               {[-1, 1].map((sd) => [0, 1, 2].map((j) => <circle key={`${sd}${j}`} cx={sd * (150 - j * 8)} cy={-60 + j * 34} r={34} fill={k.hair} stroke={INK} strokeWidth={6} />))}
@@ -183,7 +211,7 @@ export const Character: React.FC<{
           <path d={`M 95 ${-72 - brows} Q 58 ${-92 - brows} 22 ${-76 - brows * 0.6}`} fill="none" stroke={INK} strokeWidth={12} strokeLinecap="round" />
           {kind === "auntie" && <circle cx={0} cy={-62} r={11} fill="#D7263D" />}
           <path d="M -6 18 Q 4 44 18 30" fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />
-          {kind === "golu" && <path d="M -88 52 Q -44 22 0 44 Q 44 22 88 52 Q 64 76 0 62 Q -64 76 -88 52 Z" fill={k.hair} stroke={INK} strokeWidth={6} strokeLinejoin="round" />}
+          {(kind === "golu" || kind === "shambhu") && <path d="M -88 52 Q -44 22 0 44 Q 44 22 88 52 Q 64 76 0 62 Q -64 76 -88 52 Z" fill={k.hair} stroke={INK} strokeWidth={6} strokeLinejoin="round" transform={kind === "shambhu" ? "scale(1.25,1.15) translate(0,-4)" : undefined} />}
           {kind === "kaka" && (
             <g>
               <path d="M -100 52 Q -50 18 0 42 Q 50 18 100 52 Q 70 80 0 62 Q -70 80 -100 52 Z" fill="#F4F4F4" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
@@ -191,9 +219,9 @@ export const Character: React.FC<{
               <line x1={-8} y1={-16} x2={8} y2={-16} stroke={INK} strokeWidth={8} />
             </g>
           )}
-          <MouthShape m={pose.mouth ?? "smile"} y={kind === "golu" || kind === "kaka" ? 78 : 62} />
+          <MouthShape m={pose.mouth ?? "smile"} y={kind === "golu" || kind === "kaka" || kind === "shambhu" ? 80 : 62} />
           {pose.whistle && (
-            <g transform={`translate(0,${(kind === "golu" || kind === "kaka" ? 78 : 62) + 20})`}>
+            <g transform={`translate(0,${(kind === "golu" || kind === "kaka" || kind === "shambhu" ? 80 : 62) + 20})`}>
               <rect x={10} y={-16} width={78} height={34} rx={12} fill="#D7DCE3" stroke={INK} strokeWidth={6} />
               <circle cx={70} cy={0} r={8} fill={INK} />
             </g>

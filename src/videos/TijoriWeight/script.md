@@ -1,6 +1,6 @@
 # TijoriWeight: script (Part 1)
 
-- **Status:** voice ready, video not built yet.
+- **Status:** DONE. out/tijori_weight_final.mp4: 38.4 s, -14.0 LUFS, TP -1.9.
   - voice/tijori_weight.mp3: eleven_v4, Rohit, 41.0 s, 601 credits. Cleaned: public/voice/tijori_weight.wav, 36.4 s, -16.1 LUFS,
     so the video is 38.4 s with the 2 s tail.
   - words.json: 108/108 words. First pass missed 13-19 s (18 words); the new repair pass re-transcribed that window.

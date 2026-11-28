@@ -48,6 +48,7 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
 - scene.tsx: World (shared bazaar with parallax layers), makeW (word lookup that throws if missing), makeMusicVol, GROUND.
   New videos should use these instead of copying them (ScooterProfit still has its own copy).
 - Tile also takes glow (winner) and cross (0..1 red X).
+- Character kind "shambhu" (kabadiwala: vest, blue checked lungi, red gamchha, bald top, big moustache); hold "hammer".
 - Character kind "kaka" (chowkidar: khaki, white hair and moustache, glasses, cap), hold "lathi", pose.whistle.
 - Sound pack: + whistle.wav, creak.wav (added at the end of tools/make_sfx.py with their own rng; the older sounds are unchanged).
 - physics.ts: keys() keyframes, bounceHeight, fallTime, squash, rand.
@@ -93,5 +94,10 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
   thought bubble over Kaka's face, COMMENT KARO touching hair (cameras lowered, bubble moved).
 - **TijoriWeight** (src/videos/TijoriWeight/script.md): Hindi Part 1, from reference refs/reel2.mp4 (weigh-the-elephant boat trick;
   we keep only the idea). Dadaji's iron tijori, Shambhu Kabadi at RS 30/kg, a 100 kg scale; ghat, boat, sand bags. Answer D
-  (boat waterline, then sand bags to the same mark, weighed in parts), kept for Part 2. Status: voice ready (36.4 s cleaned, words.json
-  done); video not built yet. Needs new art: ghat with boat and water, tijori, platform scale, Shambhu (new character), sand bags.
+  (boat waterline, then sand bags to the same mark, weighed in parts), kept for Part 2. DONE: rendered and sent (38.4 s, -14.0 LUFS).
+  New set in src/videos/TijoriWeight/GhatWorld.tsx: haveli + stone ghat with steps, river, Boat (bob, optional chalk
+  waterline `mark`, `sink`), Tijori (squash), platform Scale (needle, MAX zone, spring pops when broken), kabadi Cart,
+  SandBags, blurred foreground (marigold baskets, brass lotas; `fg={false}` turns it off). Part 2 can show the answer
+  with Boat sink/mark.
+  QC fixes: empty floor (cameras lowered, stone blocks, foreground), GHAT/NAAV labels overlapped, Shambhu cut at the
+  right edge, a "?" over a face, the foreground basket floating in the river.

@@ -4,6 +4,7 @@ import { ScooterProfit, SCOOTER_PROFIT_DURATION } from "./videos/ScooterProfit/S
 import { ScooterAnswer, SCOOTER_ANSWER_DURATION } from "./videos/ScooterAnswer/ScooterAnswer";
 import { MelaBridge, MELA_BRIDGE_DURATION } from "./videos/MelaBridge/MelaBridge";
 import { MelaAnswer, MELA_ANSWER_DURATION } from "./videos/MelaAnswer/MelaAnswer";
+import { TijoriWeight, TIJORI_WEIGHT_DURATION } from "./videos/TijoriWeight/TijoriWeight";
 
 // Every video lives in src/videos/<name>/ and is registered here.
 const V = { width: 1080, height: 1920, fps: 30 } as const;
@@ -16,6 +17,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ScooterAnswer" component={ScooterAnswer} durationInFrames={SCOOTER_ANSWER_DURATION} {...V} />
       <Composition id="MelaBridge" component={MelaBridge} durationInFrames={MELA_BRIDGE_DURATION} {...V} />
       <Composition id="MelaAnswer" component={MelaAnswer} durationInFrames={MELA_ANSWER_DURATION} {...V} />
+      <Composition id="TijoriWeight" component={TijoriWeight} durationInFrames={TIJORI_WEIGHT_DURATION} {...V} />
     </>
   );
 };
