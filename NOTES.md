@@ -102,4 +102,8 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
   QC fixes: empty floor (cameras lowered, stone blocks, foreground), GHAT/NAAV labels overlapped, Shambhu cut at the
   right edge, a "?" over a face, the foreground basket floating in the river.
 - **TijoriAnswer** (src/videos/TijoriAnswer/script.md): Part 2, reveals D. The boat sinks with the safe, gets a chalk line,
-  then 8 bags × 80 kg bring it to the same line: 640 kg, RS 19,200. Voice ready (37.1 s cleaned, words.json done); video not built yet.
+  then 8 bags × 80 kg bring it to the same line: 640 kg, RS 19,200. DONE: rendered and sent (39.2 s,
+  -14.1 LUFS). Reuses TijoriWeight/GhatWorld.tsx. The boat's sink comes from its load (tijori = 8 bags = SINK 60 px) and the chalk
+  mark is fixed on the hull, so the mark really meets the water again. QC fixes: tile over the face at frame 0, half the screen
+  empty river in the boat scenes (cameras reframed), proof boats tiny, scale dial behind Shambhu, confetti over a face, the river
+  ending above the frame edge (water rect made deeper in GhatWorld).

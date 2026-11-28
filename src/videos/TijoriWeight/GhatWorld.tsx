@@ -155,7 +155,7 @@ const Ghat: React.FC = () => (
 
 const Water: React.FC<{ t: number }> = ({ t }) => (
   <g>
-    <rect x={STEP_X0 - 300} y={WY} width={4000} height={900} fill="#3FA7E0" opacity={0.92} />
+    <rect x={STEP_X0 - 300} y={WY} width={4000} height={1800} fill="#3FA7E0" opacity={0.92} />
     <rect x={STEP_X0 - 300} y={WY} width={4000} height={40} fill="#69C0EE" opacity={0.92} />
     {Array.from({ length: 7 }).map((_, r) => {
       const y = WY + 70 + r * 60;

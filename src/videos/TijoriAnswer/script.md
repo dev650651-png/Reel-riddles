@@ -1,6 +1,6 @@
 # TijoriAnswer: script (Part 2 of TijoriWeight)
 
-- **Status:** voice ready, video not built yet.
+- **Status:** DONE. out/tijori_answer_final.mp4: 39.2 s, -14.1 LUFS, TP -1.7.
   - voice/tijori_answer.mp3: eleven_v4, Rohit, 42.5 s, 602 credits. Cleaned: public/voice/tijori_answer.wav, 37.1 s, -16.2 LUFS,
     so the video is 39.1 s with the 2 s tail (close to the 40 s limit).
   - words.json: 109/109 words (104 heard; 5 single words estimated). Snapshot in src/videos/TijoriAnswer/words.json.
