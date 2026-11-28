@@ -88,3 +88,7 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
   -14.0 LUFS). Reuses MelaBridge/BridgeWorld.tsx. A story clock (clock()/progress()) drives both the on-screen timer chip and
   Pappu's bridge position, so 4:50, 5:00 and 8:20 are where the maths says. QC fixes: tiles over Pappu's hair in the hook,
   thought bubble over Kaka's face, COMMENT KARO touching hair (cameras lowered, bubble moved).
+- **TijoriWeight** (src/videos/TijoriWeight/script.md): Hindi Part 1, from reference refs/reel2.mp4 (weigh-the-elephant boat trick;
+  we keep only the idea). Dadaji's iron tijori, Shambhu Kabadi at RS 30/kg, a 100 kg scale; ghat, boat, sand bags. Answer D
+  (boat waterline, then sand bags to the same mark, weighed in parts), kept for Part 2. Status: script done (108 words), waiting for
+  the voice. Needs new art: ghat with boat and water, tijori, platform scale, Shambhu (new character), sand bags.
