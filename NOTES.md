@@ -15,6 +15,9 @@
 - word_times.py runs Whisper with condition_on_previous_text=False. Without it, Hindi transcription got stuck at 12 s of 36.
   Always pass `--script src/videos/<name>/voice.txt`: each script word gets Whisper's time and the script's spelling.
   Words Whisper merged get `"est": true` and a time inside the real gap around them.
+  Repair pass: any run of 4+ estimated words gets its window re-transcribed and re-aligned automatically. Whisper skipped
+  13-19 s of the TijoriWeight voice, and the repair recovered 16 of the 18 words. The tool prints "estimated words left";
+  check it every time.
 - ElevenLabs: the connector can generate speech (eleven_v4, voice Rohit 0Aun6zCvE1rNqDXMwV64). Downloads come from
   elevenlabsusercontent.com, which is now allowed. Always estimate the cost first and ask before generating.
 - Environment: Default has package managers turned OFF, so its setup script (pip + npm) will fail in a new
@@ -90,5 +93,5 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
   thought bubble over Kaka's face, COMMENT KARO touching hair (cameras lowered, bubble moved).
 - **TijoriWeight** (src/videos/TijoriWeight/script.md): Hindi Part 1, from reference refs/reel2.mp4 (weigh-the-elephant boat trick;
   we keep only the idea). Dadaji's iron tijori, Shambhu Kabadi at RS 30/kg, a 100 kg scale; ghat, boat, sand bags. Answer D
-  (boat waterline, then sand bags to the same mark, weighed in parts), kept for Part 2. Status: script done (108 words), waiting for
-  the voice. Needs new art: ghat with boat and water, tijori, platform scale, Shambhu (new character), sand bags.
+  (boat waterline, then sand bags to the same mark, weighed in parts), kept for Part 2. Status: voice ready (36.4 s cleaned, words.json
+  done); video not built yet. Needs new art: ghat with boat and water, tijori, platform scale, Shambhu (new character), sand bags.

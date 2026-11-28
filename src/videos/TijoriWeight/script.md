@@ -1,6 +1,10 @@
 # TijoriWeight: script (Part 1)
 
-- **Status:** script written, waiting for the voice. No audio generated.
+- **Status:** voice ready, video not built yet.
+  - voice/tijori_weight.mp3: eleven_v4, Rohit, 41.0 s, 601 credits. Cleaned: public/voice/tijori_weight.wav, 36.4 s, -16.1 LUFS,
+    so the video is 38.4 s with the 2 s tail.
+  - words.json: 108/108 words. First pass missed 13-19 s (18 words); the new repair pass re-transcribed that window.
+    6 single words remain estimated between heard neighbours. Snapshot in src/videos/TijoriWeight/words.json.
 - **Reference:** refs/reel2.mp4 (from main: reel2.mp4; not committed). We take only the idea and the logic.
 - **Voice language:** Hindi (Devanagari for ElevenLabs). On-screen text is Roman capitals only.
 - **Handle:** @daily.riddles.12

@@ -98,6 +98,56 @@ def align_to_script(words, script_words):
     return out, len(pairs)
 
 
+def repair_runs(audio, words, model_name, lang, min_run=4):
+    """Whisper sometimes skips a stretch. For every run of >= min_run estimated words, transcribe just
+    that window again and align it to those script words. Returns (words, repaired_count)."""
+    import tempfile, whisper  # noqa
+    model = whisper.load_model(model_name, download_root=os.path.join(ROOT, "models", "whisper"))
+    fixed, i = 0, 0
+    while i < len(words):
+        if not words[i].get("est"):
+            i += 1; continue
+        j = i
+        while j < len(words) and words[j].get("est"): j += 1
+        if j - i >= min_run:
+            lo = max(0.0, (words[i - 1]["start"] if i > 0 else 0.0) - 0.2)
+            hi = words[j]["end"] + 0.2 if j < len(words) else duration(audio)
+            with tempfile.TemporaryDirectory() as td:
+                seg = os.path.join(td, "seg.wav")
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{lo:.3f}", "-to", f"{hi:.3f}", "-i", audio, seg], check=True)
+                res = model.transcribe(seg, word_timestamps=True, language=lang, fp16=False, verbose=False, condition_on_previous_text=False)
+            heard = [{"word": w["word"], "start": round(w["start"] + lo, 3), "end": round(w["end"] + lo, 3)} for sg in res["segments"] for w in sg.get("words", [])]
+            # align the run plus one real neighbour each side, so the window edges anchor correctly
+            a, b = max(0, i - 1), min(len(words), j + 1)
+            sub, _ = align_to_script(heard, [w["word"] for w in words[a:b]])
+            for k, w in enumerate(sub):
+                if a + k >= i and a + k < j and not w.get("est"):
+                    words[a + k] = w; fixed += 1
+            # re-spread any words still unmatched inside the run between real neighbours
+            words = _respread(words)
+        i = j
+    return words, fixed
+
+
+def _respread(words):
+    out = [dict(w) for w in words]
+    j = 0
+    while j < len(out):
+        if out[j].get("est"):
+            k = j
+            while k < len(out) and out[k].get("est"): k += 1
+            lo = out[j - 1]["end"] if j > 0 else 0.0
+            hi = out[k]["start"] if k < len(out) else lo + 0.4 * (k - j)
+            hi = max(hi, lo)
+            step = (hi - lo) / (k - j)
+            for q in range(j, k):
+                out[q]["start"] = round(lo + step * (q - j), 3); out[q]["end"] = round(lo + step * (q - j + 1), 3)
+            j = k
+        else:
+            j += 1
+    return out
+
+
 def silence_lines(path, noise="-40dB", min_pause=0.1):
     err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af",
                           f"silencedetect=n={noise}:d={min_pause}", "-f", "null", "-"],
@@ -140,6 +190,10 @@ def main():
             sw = re.sub(r"\[.*?\]", "", open(a.script, encoding="utf8").read()).split()
             out["words"], k = align_to_script(out["words"], sw)
             print(f"aligned {k}/{len(out['words'])} heard words to {len(sw)} script words")
+            out["words"], r = repair_runs(a.audio, out["words"], a.model, a.lang)
+            if r:
+                print(f"repaired {r} skipped words by re-transcribing their window")
+            print(f"estimated words left: {sum(1 for w in out['words'] if w.get('est'))}")
     except Exception as e:  # blocked download, missing package, ...
         print(f"Whisper unavailable ({str(e).splitlines()[0][:160]}); using silencedetect line times.", file=sys.stderr)
         out["source"] = "silencedetect"
