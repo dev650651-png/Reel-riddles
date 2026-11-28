@@ -1,6 +1,9 @@
 # TijoriAnswer: script (Part 2 of TijoriWeight)
 
-- **Status:** script written. Voice not generated yet (estimate: 602 credits, voice Rohit, eleven_v4).
+- **Status:** voice ready, video not built yet.
+  - voice/tijori_answer.mp3: eleven_v4, Rohit, 42.5 s, 602 credits. Cleaned: public/voice/tijori_answer.wav, 37.1 s, -16.2 LUFS,
+    so the video is 39.1 s with the 2 s tail (close to the 40 s limit).
+  - words.json: 109/109 words (104 heard; 5 single words estimated). Snapshot in src/videos/TijoriAnswer/words.json.
 - **Job:** reveal D and show the boat trick step by step on the same ghat set (Boat `sink` and `mark`), explain why it works,
   give the total and the price, tease the next riddle.
 - **Numbers:** 8 sand bags × 80 kg = 640 kg (each bag is under the 100 kg scale limit). 640 × RS 30 = RS 19,200.
