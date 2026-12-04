@@ -18,6 +18,9 @@
   Repair pass: any run of 4+ estimated words gets its window re-transcribed and re-aligned automatically. Whisper skipped
   13-19 s of the TijoriWeight voice, and the repair recovered 16 of the 18 words. The tool prints "estimated words left";
   check it every time.
+- ElevenLabs results now also include per-word timings for the RAW audio (`words` in the run status). After clean_voice
+  (pause cuts + 1.1x) they would need mapping through the cut list; checked for MohallaCup: they agree with our Whisper
+  times within about 0.3 s. Possible future upgrade: use them instead of Whisper.
 - ElevenLabs: the connector can generate speech (eleven_v4, voice Rohit 0Aun6zCvE1rNqDXMwV64). Downloads come from
   elevenlabsusercontent.com, which is now allowed. Always estimate the cost first and ask before generating.
 - Environment: Default has package managers turned OFF, so its setup script (pip + npm) will fail in a new
@@ -109,6 +112,6 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
   ending above the frame edge (water rect made deeper in GhatWorld).
 - **MohallaCup** (src/videos/MohallaCup/script.md): Hindi Part 1, from reference refs/reel3.mp4 (helmet penalty-runs cricket puzzle;
   we keep only the law). Last ball, 8 needed; they run 3; the throw hits the keeper's spare helmet on the ground; umpire Sharma Sir taps
-  his shoulder; 3 + 5 = 8. Answer A, kept for Part 2. No real teams, players or flags. Status: script done (109 words), waiting for the
-  voice. Needs new art: colony cricket ground, pitch and stumps, tin flip scoreboard, bat, ball, helmet, Sharma Sir (new kind or Kaka
+  his shoulder; 3 + 5 = 8. Answer A, kept for Part 2. No real teams, players or flags. Status: voice ready (35.8 s cleaned, words.json
+  done); video not built yet. Needs new art: colony cricket ground, pitch and stumps, tin flip scoreboard, bat, ball, helmet, Sharma Sir (new kind or Kaka
   recoloured), bowler and keeper.

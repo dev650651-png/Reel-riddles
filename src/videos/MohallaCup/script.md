@@ -1,6 +1,10 @@
 # MohallaCup: script (Part 1)
 
-- **Status:** script written, waiting for the voice. No audio generated.
+- **Status:** voice ready, video not built yet.
+  - voice/mohalla_cup.mp3: eleven_v4, Rohit, 40.7 s, 560 credits. Cleaned: public/voice/mohalla_cup.wav, 35.8 s, -16.2 LUFS,
+    so the video is 37.8 s with the 2 s tail.
+  - words.json: 109/109 words (first pass 89; the repair pass recovered 15; 5 single words estimated).
+    Snapshot in src/videos/MohallaCup/words.json.
 - **Reference:** refs/reel3.mp4 (from main: reel3.mp4; not committed). We take only the idea and the cricket law.
 - **Voice language:** Hindi (Devanagari for ElevenLabs). On-screen text is Roman capitals only.
 - **Handle:** @daily.riddles.12
