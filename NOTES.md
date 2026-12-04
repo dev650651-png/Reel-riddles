@@ -122,5 +122,8 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
   the umpire's arm over his face, dust hiding the helmet hit (camera now zooms to the helmet on impact), ball over the bowler's face.
   Part 2 = MohallaAnswer.
 - **MohallaAnswer** (src/videos/MohallaAnswer/script.md): Part 2, reveals A. Replay of the throw hitting the spare helmet, the law
-  (+5 penalty runs), 3 + 5 = 8, the 4th run not counted (not crossed), the shoulder tap = penalty signal. Voice ready (35.3 s cleaned,
-  words.json done); video not built yet.
+  (+5 penalty runs), 3 + 5 = 8, the 4th run not counted (not crossed), the shoulder tap = penalty signal. DONE: rendered and sent (37.3 s,
+  -14.1 LUFS). Reuses MohallaCup/CricketWorld.tsx. Scenes: A reveal + helmet in a spotlight with a +5 badge / keeper drops the spare
+  helmet (red circle) / slow-mo throw with letterbox bars + CLANG / rule card "ZAMEEN WALA HELMET PAR LAGI = +5 RUN" / re-hook /
+  3 + 5 = 8 board flip + confetti / "not crossed" freeze frame (fixed t, red gap line) / Sharma Sir's shoulder tap with an arrow /
+  tease / follow. QC fixes: freeze frame too small, the signal arrow pointed at the face and then crossed the chin.

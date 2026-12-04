@@ -1,6 +1,6 @@
 # MohallaAnswer: script (Part 2 of MohallaCup)
 
-- **Status:** voice ready, video not built yet.
+- **Status:** DONE. out/mohalla_answer_final.mp4: 37.3 s, -14.1 LUFS, TP -1.7.
   - voice/mohalla_answer.mp3: eleven_v4, Rohit, 39.7 s, 590 credits. Cleaned: public/voice/mohalla_answer.wav, 35.3 s, -16.2 LUFS,
     so the video is 37.3 s with the 2 s tail.
   - words.json: 108/108 words (106 heard; रन, दौड़ estimated). Snapshot in src/videos/MohallaAnswer/words.json.

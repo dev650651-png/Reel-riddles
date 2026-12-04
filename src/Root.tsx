@@ -7,6 +7,7 @@ import { MelaAnswer, MELA_ANSWER_DURATION } from "./videos/MelaAnswer/MelaAnswer
 import { TijoriWeight, TIJORI_WEIGHT_DURATION } from "./videos/TijoriWeight/TijoriWeight";
 import { TijoriAnswer, TIJORI_ANSWER_DURATION } from "./videos/TijoriAnswer/TijoriAnswer";
 import { MohallaCup, MOHALLA_CUP_DURATION } from "./videos/MohallaCup/MohallaCup";
+import { MohallaAnswer, MOHALLA_ANSWER_DURATION } from "./videos/MohallaAnswer/MohallaAnswer";
 
 // Every video lives in src/videos/<name>/ and is registered here.
 const V = { width: 1080, height: 1920, fps: 30 } as const;
@@ -22,6 +23,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="TijoriWeight" component={TijoriWeight} durationInFrames={TIJORI_WEIGHT_DURATION} {...V} />
       <Composition id="TijoriAnswer" component={TijoriAnswer} durationInFrames={TIJORI_ANSWER_DURATION} {...V} />
       <Composition id="MohallaCup" component={MohallaCup} durationInFrames={MOHALLA_CUP_DURATION} {...V} />
+      <Composition id="MohallaAnswer" component={MohallaAnswer} durationInFrames={MOHALLA_ANSWER_DURATION} {...V} />
     </>
   );
 };
