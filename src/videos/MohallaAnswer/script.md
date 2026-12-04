@@ -1,6 +1,9 @@
 # MohallaAnswer: script (Part 2 of MohallaCup)
 
-- **Status:** script written. Voice not generated yet (estimate: 590 credits, voice Rohit, eleven_v4).
+- **Status:** voice ready, video not built yet.
+  - voice/mohalla_answer.mp3: eleven_v4, Rohit, 39.7 s, 590 credits. Cleaned: public/voice/mohalla_answer.wav, 35.3 s, -16.2 LUFS,
+    so the video is 37.3 s with the 2 s tail.
+  - words.json: 108/108 words (106 heard; रन, दौड़ estimated). Snapshot in src/videos/MohallaAnswer/words.json.
 - **Job:** reveal A, replay the throw hitting the spare helmet, state the law (5 penalty runs), do the sum 3 + 5 = 8, explain why the
   4th run doesn't count, and show what the umpire's shoulder tap means. Same cricket ground set.
 - **Length:** 108 words, 10 lines. Expected about 35-37 s after clean_voice, plus a 2 s tail.
