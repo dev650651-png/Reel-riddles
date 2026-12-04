@@ -107,3 +107,8 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
   mark is fixed on the hull, so the mark really meets the water again. QC fixes: tile over the face at frame 0, half the screen
   empty river in the boat scenes (cameras reframed), proof boats tiny, scale dial behind Shambhu, confetti over a face, the river
   ending above the frame edge (water rect made deeper in GhatWorld).
+- **MohallaCup** (src/videos/MohallaCup/script.md): Hindi Part 1, from reference refs/reel3.mp4 (helmet penalty-runs cricket puzzle;
+  we keep only the law). Last ball, 8 needed; they run 3; the throw hits the keeper's spare helmet on the ground; umpire Sharma Sir taps
+  his shoulder; 3 + 5 = 8. Answer A, kept for Part 2. No real teams, players or flags. Status: script done (109 words), waiting for the
+  voice. Needs new art: colony cricket ground, pitch and stumps, tin flip scoreboard, bat, ball, helmet, Sharma Sir (new kind or Kaka
+  recoloured), bowler and keeper.
