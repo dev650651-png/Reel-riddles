@@ -15,19 +15,20 @@ export type Pose = {
   look?: [number, number]; // pupil direction -1..1
   tilt?: number; // head tilt degrees
   lean?: number; // body lean degrees
-  holdF?: "notes" | "bag" | "lathi" | "hammer" | null;
-  holdB?: "notes" | "bag" | "lathi" | "hammer" | null;
+  holdF?: "notes" | "bag" | "lathi" | "hammer" | "bat" | null;
+  holdB?: "notes" | "bag" | "lathi" | "hammer" | "bat" | null;
   sweat?: boolean;
   whistle?: boolean;
 };
 
-type Kind = "pappu" | "golu" | "auntie" | "kaka" | "shambhu";
+type Kind = "pappu" | "golu" | "auntie" | "kaka" | "shambhu" | "kid";
 const LOOK: Record<Kind, { skin: string; top: string; bottom: string; w: number; hair: string }> = {
   pappu: { skin: "#C98B5B", top: "#FFC233", bottom: "#F4F1E8", w: 250, hair: "#2B1B17" },
   golu: { skin: "#D9A06B", top: "#4FA8EC", bottom: "#3B4A6B", w: 320, hair: "#2B1B17" },
   auntie: { skin: "#B97A4F", top: "#E8457F", bottom: "#E8457F", w: 270, hair: "#1E1414" },
   kaka: { skin: "#C68A5E", top: "#C2A46B", bottom: "#A88B55", w: 220, hair: "#EDEDED" },
   shambhu: { skin: "#A8704A", top: "#F2F2F2", bottom: "#3D6FB6", w: 290, hair: "#1E1414" },
+  kid: { skin: "#B07A4F", top: "#E63946", bottom: "#F4F1E8", w: 230, hair: "#1E1414" },
 };
 
 const Arm: React.FC<{ x: number; angle: number; side: 1 | -1; color: string; skin: string; hold?: Pose["holdF"] }> = ({
@@ -45,6 +46,13 @@ const Arm: React.FC<{ x: number; angle: number; side: 1 | -1; color: string; ski
             <rect key={i} x={-48 + i * 6} y={-30 - i * 8} width={96} height={52} rx={6} fill="#7BD389" stroke={INK} strokeWidth={6} />
           ))}
           <circle cx={12} cy={-30} r={13} fill="#4DAA5E" stroke={INK} strokeWidth={4} />
+        </g>
+      )}
+      {hold === "bat" && (
+        <g transform={`translate(0,${L}) rotate(${angle * side})`}>
+          <rect x={-8} y={-10} width={16} height={70} rx={6} fill="#3B2A22" stroke={INK} strokeWidth={5} />
+          <rect x={-22} y={56} width={44} height={230} rx={14} fill="#F2D49B" stroke={INK} strokeWidth={SW} />
+          <line x1={0} y1={80} x2={0} y2={270} stroke="#D9B26F" strokeWidth={6} />
         </g>
       )}
       {hold === "hammer" && (
@@ -103,8 +111,10 @@ export const Character: React.FC<{
   phase?: number;
   hop?: number; // px above ground (jumps)
   sq?: [number, number]; // squash
-}> = ({ kind, x, y, s = 1, t, pose = {}, phase = 0, hop = 0, sq = [1, 1] }) => {
-  const k = LOOK[kind];
+  colors?: { top?: string; bottom?: string; cap?: string; hair?: string };
+}> = ({ kind, x, y, s = 1, t, pose = {}, phase = 0, hop = 0, sq = [1, 1], colors }) => {
+  const k = { ...LOOK[kind], ...(colors ?? {}) };
+  const capColor = colors?.cap ?? "#B39457";
   const breathe = Math.sin(t * 2.4 + phase);
   const sway = Math.sin(t * 1.7 + phase * 1.3) * 1.8 + (pose.lean ?? 0);
   const bt = (t + phase * 0.77) % 3.1;
@@ -142,7 +152,7 @@ export const Character: React.FC<{
         <Arm x={-w / 2 + 18} angle={armB} side={-1} color={k.top} skin={k.skin} hold={pose.holdB} />
         {/* torso (breathes) */}
         <g transform={`translate(0,-200) scale(${1 - breathe * 0.008},${1 + breathe * 0.02}) translate(0,200)`}>
-          <rect x={-w / 2} y={-490} width={w} height={300} rx={80} fill={kind === "golu" ? "url(#checks)" : k.top} stroke={INK} strokeWidth={SW} />
+          <rect x={-w / 2} y={-490} width={w} height={300} rx={80} fill={kind === "golu" && !colors?.top ? "url(#checks)" : k.top} stroke={INK} strokeWidth={SW} />
           {kind === "pappu" && (
             <g>
               <path d="M 0 -490 L 0 -380" stroke={INK} strokeWidth={6} />
@@ -152,7 +162,7 @@ export const Character: React.FC<{
               <rect x={48} y={-452} width={42} height={26} rx={4} fill="#7BD389" stroke={INK} strokeWidth={4} />
             </g>
           )}
-          {kind === "shambhu" && (
+          {kind === "shambhu" && !colors?.top && (
             <g>
               <path d={`M ${-w / 2 + 30} -490 L ${-w / 2 + 90} -490 L ${w / 2 - 20} -260 L ${w / 2 - 70} -230 Z`} fill="#D7263D" stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
               {[0.3, 0.55, 0.8].map((u) => <line key={u} x1={-w / 2 + 30 + (w - 50) * u} y1={-490 + 260 * u} x2={-w / 2 + 90 + (w - 110) * u} y2={-490 + 260 * u + 10} stroke="#fff" strokeWidth={6} />)}
@@ -180,6 +190,9 @@ export const Character: React.FC<{
           <circle cx={0} cy={0} r={168} fill={k.skin} stroke={INK} strokeWidth={SW} />
           {kind === "pappu" &&
             [-70, -10, 50].map((cx, i) => <circle key={i} cx={cx} cy={-138} r={44} fill={k.hair} />)}
+          {kind === "kid" && (
+            <path d="M -160 -40 L -150 -150 L -110 -120 L -80 -200 L -40 -140 L 0 -215 L 40 -140 L 80 -200 L 110 -120 L 150 -150 L 160 -40 Q 100 -110 0 -112 Q -100 -110 -160 -40 Z" fill={k.hair} stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
+          )}
           {kind === "golu" && <path d="M -165 -40 Q -160 -175 0 -172 Q 160 -175 165 -40 Q 120 -110 0 -112 Q -120 -110 -165 -40 Z" fill={k.hair} stroke={INK} strokeWidth={SW} strokeLinejoin="round" />}
           {kind === "shambhu" && (
             <g>
@@ -190,8 +203,8 @@ export const Character: React.FC<{
           {kind === "kaka" && (
             <g>
               {[-1, 1].map((sd) => [0, 1, 2].map((j) => <circle key={`${sd}${j}`} cx={sd * (150 - j * 8)} cy={-60 + j * 34} r={34} fill={k.hair} stroke={INK} strokeWidth={6} />))}
-              <path d="M -150 -88 Q -150 -190 0 -192 Q 150 -190 150 -88 Q 80 -120 0 -118 Q -80 -120 -150 -88 Z" fill="#B39457" stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
-              <rect x={-160} y={-100} width={320} height={26} rx={12} fill="#8C7343" stroke={INK} strokeWidth={6} />
+              <path d="M -150 -88 Q -150 -190 0 -192 Q 150 -190 150 -88 Q 80 -120 0 -118 Q -80 -120 -150 -88 Z" fill={capColor} stroke={INK} strokeWidth={SW} strokeLinejoin="round" />
+              <rect x={-160} y={-100} width={320} height={26} rx={12} fill={colors?.cap ? "#C9D1D9" : "#8C7343"} stroke={INK} strokeWidth={6} />
             </g>
           )}
           {kind === "auntie" && <path d="M -168 10 Q -170 -170 0 -170 Q 170 -170 168 10 Q 150 -95 8 -112 L 0 -96 L -8 -112 Q -150 -95 -168 10 Z" fill={k.hair} stroke={INK} strokeWidth={SW} strokeLinejoin="round" />}

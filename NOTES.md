@@ -51,6 +51,7 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
 - scene.tsx: World (shared bazaar with parallax layers), makeW (word lookup that throws if missing), makeMusicVol, GROUND.
   New videos should use these instead of copying them (ScooterProfit still has its own copy).
 - Tile also takes glow (winner) and cross (0..1 red X).
+- Character `colors` prop: {top, bottom, cap, hair} overrides; kind "kid" (spiky hair); hold "bat".
 - Character kind "shambhu" (kabadiwala: vest, blue checked lungi, red gamchha, bald top, big moustache); hold "hammer".
 - Character kind "kaka" (chowkidar: khaki, white hair and moustache, glasses, cap), hold "lathi", pose.whistle.
 - Sound pack: + whistle.wav, creak.wav (added at the end of tools/make_sfx.py with their own rng; the older sounds are unchanged).
@@ -112,6 +113,11 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
   ending above the frame edge (water rect made deeper in GhatWorld).
 - **MohallaCup** (src/videos/MohallaCup/script.md): Hindi Part 1, from reference refs/reel3.mp4 (helmet penalty-runs cricket puzzle;
   we keep only the law). Last ball, 8 needed; they run 3; the throw hits the keeper's spare helmet on the ground; umpire Sharma Sir taps
-  his shoulder; 3 + 5 = 8. Answer A, kept for Part 2. No real teams, players or flags. Status: voice ready (35.8 s cleaned, words.json
-  done); video not built yet. Needs new art: colony cricket ground, pitch and stumps, tin flip scoreboard, bat, ball, helmet, Sharma Sir (new kind or Kaka
-  recoloured), bowler and keeper.
+  his shoulder; 3 + 5 = 8. Answer A, kept for Part 2. No real teams, players or flags. DONE: rendered and sent (37.8 s, -14.0 LUFS).
+  New set in src/videos/MohallaCup/CricketWorld.tsx: colony houses + neem tree + wall of kid spectators, striped ground, pitch with
+  creases, Stumps, Helmet (glow on hit), Ball (trail), TinBoard (flip number), Trophy, blurred foreground (kit bag, bottles, kids).
+  Cast: Pappu + Golu (batting, hold "bat"), rival bowler kind "kid" in red, rival keeper = Shambhu in red (colors override hides
+  his gamchha), Sharma Sir = Kaka with colors {top/bottom blue, cap white}. The shoulder tap is armF about -95 (across the chest).
+  QC fixes: empty lower half (cameras lowered + foreground), Golu and the helmet cut at the edges, ball too small (bigger + trail),
+  the umpire's arm over his face, dust hiding the helmet hit (camera now zooms to the helmet on impact), ball over the bowler's face.
+  Part 2 (answer A: helmet = 5 penalty runs, 3 + 5 = 8) not made yet.

@@ -1,6 +1,6 @@
 # MohallaCup: script (Part 1)
 
-- **Status:** voice ready, video not built yet.
+- **Status:** DONE. out/mohalla_cup_final.mp4: 37.8 s, -14.0 LUFS, TP -1.5.
   - voice/mohalla_cup.mp3: eleven_v4, Rohit, 40.7 s, 560 credits. Cleaned: public/voice/mohalla_cup.wav, 35.8 s, -16.2 LUFS,
     so the video is 37.8 s with the 2 s tail.
   - words.json: 109/109 words (first pass 89; the repair pass recovered 15; 5 single words estimated).
