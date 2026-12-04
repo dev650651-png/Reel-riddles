@@ -120,4 +120,7 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
   his gamchha), Sharma Sir = Kaka with colors {top/bottom blue, cap white}. The shoulder tap is armF about -95 (across the chest).
   QC fixes: empty lower half (cameras lowered + foreground), Golu and the helmet cut at the edges, ball too small (bigger + trail),
   the umpire's arm over his face, dust hiding the helmet hit (camera now zooms to the helmet on impact), ball over the bowler's face.
-  Part 2 (answer A: helmet = 5 penalty runs, 3 + 5 = 8) not made yet.
+  Part 2 = MohallaAnswer.
+- **MohallaAnswer** (src/videos/MohallaAnswer/script.md): Part 2, reveals A. Replay of the throw hitting the spare helmet, the law
+  (+5 penalty runs), 3 + 5 = 8, the 4th run not counted (not crossed), the shoulder tap = penalty signal. Script written; voice not
+  generated yet (estimate 590 credits).
