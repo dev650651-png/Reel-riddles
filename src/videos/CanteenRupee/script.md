@@ -1,6 +1,9 @@
 # CanteenRupee: script (Part 1)
 
-- **Status:** script written, waiting for the voice. No audio generated.
+- **Status:** voice ready, video not built yet.
+  - voice/canteen_rupee.mp3: eleven_v4, Rohit, 40.9 s, 285 credits. Cleaned: public/voice/canteen_rupee.wav, 33.8 s (17 pauses cut),
+    -16.1 LUFS, so the video is 35.8 s with the 2 s tail.
+  - words.json: 110/110 words (104 heard, 6 single words estimated). Snapshot in src/videos/CanteenRupee/words.json.
 - **Reference:** refs/reel5.mp4 (from main: reel5.mp4; not committed). We take only the idea (the "missing money" bad-addition puzzle).
 - **Voice language:** Hindi (Devanagari for ElevenLabs). On-screen text is Roman capitals only.
 - **Handle:** @daily.riddles.12
