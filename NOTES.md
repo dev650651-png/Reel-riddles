@@ -147,4 +147,12 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
   with steam, samosa tray), front Table with plates (people stand behind it, FEET hides legs), Note (10/20), Coin (2, spins),
   BillSlip (cross-out + new amount). Cast: Pappu, Golu, Bunty (kid in orange); Lallan Bhaiya = Shambhu (raised behind the counter);
   Munna = kid in teal. QC fixes: Lallan hidden by the counter and urn, coins flying across faces (now land low on the table), too
-  much table (cameras closer), the bill slip over Golu's face. Part 2 (answer C) not made yet.
+  much table (cameras closer), the bill slip over Golu's face. Part 2 = CanteenAnswer.
+- **CanteenAnswer** (src/videos/CanteenAnswer/script.md): Part 2, reveals C. DONE: rendered and sent (33.4 s, -14.0 LUFS). Reuses
+  CanteenRupee/CanteenWorld.tsx. Scenes: the 58 chip cracks / 3 stacks of 18 merge into 54 / 54 splits into 50 (GALLA box) + 4 (Munna's
+  pocket) / "54 = 50 + 4" equation with the 4 glowing / 60 KAHAN SE? / three 2-coins hop back, 54 → 60 with a tick / red "54 + 4 = 58"
+  vs green "54 + 6 = 60" / tease / follow. QC fixes: cracking chip and money pile over faces (moved to the table front), equation
+  touching its chip.
+- word_times.py now WARNS when word times go backwards (a bad alignment, seen on CanteenAnswer). Fix: cut that window with ffmpeg
+  -ss/-to, transcribe it alone with Whisper, and patch words.json in script order. (ElevenLabs' own word timings are a possible
+  alternative; see above.)

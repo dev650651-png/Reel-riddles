@@ -1,6 +1,9 @@
 # CanteenAnswer: script (Part 2 of CanteenRupee)
 
-- **Status:** script written.
+- **Status:** DONE. out/canteen_answer_final.mp4: 33.4 s, -14.0 LUFS, TP -1.8.
+  - Voice: voice/canteen_answer.mp3 (eleven_v4, Rohit, 35.4 s, 265 credits). Cleaned: 31.4 s.
+  - words.json: 97/97 words. Whisper's full pass + repair mis-aligned 13.8-22.6 s (times going backwards). That window was
+    re-transcribed on its own and patched by hand (marked heard="window-retranscribe"). Snapshot in src/videos/CanteenAnswer/words.json.
 - **Job:** reveal C (nothing is missing; the sum was wrong), show where the 54 went (50 bill + 4 Munna), and rebuild 60 the right way
   (54 + 6 returned). Same canteen set.
 - **Length:** 97 words, 9 lines. Expected about 32-35 s after clean_voice, plus a 2 s tail.

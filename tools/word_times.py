@@ -194,6 +194,10 @@ def main():
             if r:
                 print(f"repaired {r} skipped words by re-transcribing their window")
             print(f"estimated words left: {sum(1 for w in out['words'] if w.get('est'))}")
+            back = [(w2["word"], w2["start"]) for w1, w2 in zip(out["words"], out["words"][1:]) if w2["start"] < w1["start"] - 0.01]
+            if back:
+                print(f"WARNING: {len(back)} words go BACKWARDS in time (bad alignment), e.g. {back[:4]}. "
+                      f"Re-transcribe that window alone (ffmpeg -ss/-to + whisper) and patch words.json.", file=sys.stderr)
     except Exception as e:  # blocked download, missing package, ...
         print(f"Whisper unavailable ({str(e).splitlines()[0][:160]}); using silencedetect line times.", file=sys.stderr)
         out["source"] = "silencedetect"
