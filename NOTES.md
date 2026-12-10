@@ -135,3 +135,8 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
   bursts, NO moon), rooms puja / roof / kitchen / balcony / board, Diya (flicker), StringLights, Rangoli, Thali (coins vanish with a
   poof), Door (bolt). Cast via colour overrides: Bunty = kid in orange, Kamla Chachi = auntie in green, Pramod Mama = golu in a cream
   kurta. Only Mama's thought bubble shows a full moon. The user asked for script + voice + video in one go this time (step 6).
+- **DiwaliAnswer** (src/videos/DiwaliAnswer/script.md): Part 2, reveals B (Pramod Mama). DONE: rendered and sent (35.7 s, -14.1 LUFS).
+  Reuses DiwaliChor/DiwaliWorld.tsx. Scenes: CHOR stamp on Mama's card + B glow / balcony replay with the moon bubble / calendar card
+  KARTIK MAAS AMAVASYA = DIWALI + moon-phase strip / the moon bubble pops, camera tilts up to the moonless sky / BAAKI DO? / ticks for
+  Bunty and Chachi / 5 coins pop out of Mama's pocket / a row of diyas lights up / tease / follow.
+  QC fixes: the CHOR stamp covered Mama's face on his card, the empty top half of the board.

@@ -1,6 +1,8 @@
 # DiwaliAnswer: script (Part 2 of DiwaliChor)
 
-- **Status:** script written.
+- **Status:** DONE. out/diwali_answer_final.mp4: 35.7 s, -14.1 LUFS, TP -1.9.
+  - Voice: voice/diwali_answer.mp3 (eleven_v4, Rohit, 38.1 s, 285 credits). Cleaned: 33.7 s.
+  - words.json: 100/100 words (99 heard, 1 estimated). Snapshot in src/videos/DiwaliAnswer/words.json.
 - **Job:** reveal B (Pramod Mama), explain amavasya (no moon on Diwali), clear Bunty and Chachi, show the coins found in Mama's kurta pocket.
 - **Length:** 100 words, 10 lines. Expected about 32-35 s after clean_voice, plus a 2 s tail.
 
