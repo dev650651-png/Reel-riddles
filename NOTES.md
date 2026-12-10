@@ -127,3 +127,7 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
   helmet (red circle) / slow-mo throw with letterbox bars + CLANG / rule card "ZAMEEN WALA HELMET PAR LAGI = +5 RUN" / re-hook /
   3 + 5 = 8 board flip + confetti / "not crossed" freeze frame (fixed t, red gap line) / Sharma Sir's shoulder tap with an arrow /
   tease / follow. QC fixes: freeze frame too small, the signal arrow pointed at the face and then crossed the chin.
+- **DiwaliChor** (src/videos/DiwaliChor/script.md): Hindi Part 1, from reference refs/reel4.mp4 (train-coach necklace theft; the
+  uncle's "watched the moon from the upper berth" alibi is impossible; we keep only the impossible-alibi idea). Diwali night (= amavasya,
+  no moon): 5 silver puja coins gone, door locked from inside; Bunty on the roof with crackers, Kamla Chachi in the kitchen, Pramod Mama
+  "watching the full moon" on the balcony. Answer B (Mama), kept for Part 2. The sky in every shot must be moonless.
