@@ -140,3 +140,7 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
   KARTIK MAAS AMAVASYA = DIWALI + moon-phase strip / the moon bubble pops, camera tilts up to the moonless sky / BAAKI DO? / ticks for
   Bunty and Chachi / 5 coins pop out of Mama's pocket / a row of diyas lights up / tease / follow.
   QC fixes: the CHOR stamp covered Mama's face on his card, the empty top half of the board.
+- **CanteenRupee** (src/videos/CanteenRupee/script.md): Hindi Part 1, from reference refs/reel5.mp4 (missing-rupee bad-addition puzzle at
+  a dhaba; we keep only the idea). College canteen: bill 60, discount 10, Munna returns 2 each and keeps 4; 18 × 3 = 54 + 4 = 58, "where
+  did 2 go?". Answer C (nothing missing; 54 = 50 bill + 4 Munna; 54 + 6 returned = 60), kept for Part 2. Status: script done (110 words),
+  waiting for the voice. Needs new art: college canteen, counter, Lallan Bhaiya, Munna, notes and coins.
