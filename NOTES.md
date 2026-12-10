@@ -131,3 +131,7 @@ use at volume 0.1-0.3). public/music/loop.wav: 8 s, 120 BPM, seamless loop, peak
   uncle's "watched the moon from the upper berth" alibi is impossible; we keep only the impossible-alibi idea). Diwali night (= amavasya,
   no moon): 5 silver puja coins gone, door locked from inside; Bunty on the roof with crackers, Kamla Chachi in the kitchen, Pramod Mama
   "watching the full moon" on the balcony. Answer B (Mama), kept for Part 2. The sky in every shot must be moonless.
+  DONE: rendered and sent (36.0 s, -14.0 LUFS). New set in src/videos/DiwaliChor/DiwaliWorld.tsx: NightSky (stars + timed cracker
+  bursts, NO moon), rooms puja / roof / kitchen / balcony / board, Diya (flicker), StringLights, Rangoli, Thali (coins vanish with a
+  poof), Door (bolt). Cast via colour overrides: Bunty = kid in orange, Kamla Chachi = auntie in green, Pramod Mama = golu in a cream
+  kurta. Only Mama's thought bubble shows a full moon. The user asked for script + voice + video in one go this time (step 6).

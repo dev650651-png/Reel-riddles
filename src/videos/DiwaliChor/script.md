@@ -1,6 +1,8 @@
 # DiwaliChor: script (Part 1)
 
-- **Status:** script written.
+- **Status:** DONE. out/diwali_chor_final.mp4: 36.0 s, -14.0 LUFS, TP -1.8.
+  - Voice: voice/diwali_chor.mp3 (eleven_v4, Rohit, 39.2 s, 274 credits). Cleaned: 33.9 s.
+  - words.json: 105/105 words heard (the repair pass recovered 5). Snapshot in src/videos/DiwaliChor/words.json.
 - **Reference:** refs/reel4.mp4 (from main: reel4.mp4; not committed). We take only the idea: one alibi is physically impossible.
 - **Voice language:** Hindi (Devanagari for ElevenLabs). On-screen text is Roman capitals only.
 - **Handle:** @daily.riddles.12
