@@ -10,6 +10,7 @@ import { MohallaCup, MOHALLA_CUP_DURATION } from "./videos/MohallaCup/MohallaCup
 import { MohallaAnswer, MOHALLA_ANSWER_DURATION } from "./videos/MohallaAnswer/MohallaAnswer";
 import { DiwaliChor, DIWALI_CHOR_DURATION } from "./videos/DiwaliChor/DiwaliChor";
 import { DiwaliAnswer, DIWALI_ANSWER_DURATION } from "./videos/DiwaliAnswer/DiwaliAnswer";
+import { CanteenRupee, CANTEEN_RUPEE_DURATION } from "./videos/CanteenRupee/CanteenRupee";
 
 // Every video lives in src/videos/<name>/ and is registered here.
 const V = { width: 1080, height: 1920, fps: 30 } as const;
@@ -28,6 +29,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="MohallaAnswer" component={MohallaAnswer} durationInFrames={MOHALLA_ANSWER_DURATION} {...V} />
       <Composition id="DiwaliChor" component={DiwaliChor} durationInFrames={DIWALI_CHOR_DURATION} {...V} />
       <Composition id="DiwaliAnswer" component={DiwaliAnswer} durationInFrames={DIWALI_ANSWER_DURATION} {...V} />
+      <Composition id="CanteenRupee" component={CanteenRupee} durationInFrames={CANTEEN_RUPEE_DURATION} {...V} />
     </>
   );
 };
